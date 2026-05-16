@@ -1,0 +1,860 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Invitation</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#f7f7f7;
+font-family:'Montserrat', sans-serif;
+color:#222;
+overflow-x:hidden;
+}
+
+section{
+padding:80px 20px;
+position:relative;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+}
+
+.title{
+text-align:center;
+margin-bottom:50px;
+}
+
+.title h2{
+font-size:70px;
+font-family:'Great Vibes', cursive;
+color:#0c5c3d;
+font-weight:400;
+}
+
+.title p{
+font-size:28px;
+margin-top:15px;
+line-height:1.6;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+background:
+linear-gradient(rgba(255,255,255,0.45), rgba(255,255,255,0.45)),
+url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=2070&auto=format&fit=crop');
+background-size:cover;
+background-position:top center;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+}
+
+.hero-content{
+animation:fadeUp 2s ease;
+}
+
+.hero h1{
+font-size:95px;
+font-family:'Great Vibes', cursive;
+color:#0c5c3d;
+font-weight:400;
+}
+
+.hero h3{
+font-size:42px;
+letter-spacing:3px;
+font-weight:400;
+}
+
+.hero p{
+font-size:30px;
+line-height:1.7;
+margin-top:20px;
+}
+
+.btn{
+display:inline-block;
+margin-top:30px;
+padding:15px 35px;
+border-radius:50px;
+background:#0c5c3d;
+color:white;
+text-decoration:none;
+font-size:22px;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+/* FLOWERS */
+
+.flower-left{
+position:absolute;
+left:10px;
+bottom:20px;
+width:140px;
+opacity:0.9;
+}
+
+.flower-right{
+position:absolute;
+right:10px;
+top:20px;
+width:140px;
+opacity:0.9;
+}
+
+/* TEXT */
+
+.invite-text{
+text-align:center;
+font-size:34px;
+line-height:1.8;
+}
+
+.names{
+font-family:'Great Vibes', cursive;
+font-size:90px;
+color:#0c5c3d;
+margin:20px 0;
+}
+
+/* CALENDAR */
+
+.calendar-box{
+background:white;
+padding:40px;
+border-radius:30px;
+box-shadow:0 0 20px rgba(0,0,0,0.07);
+text-align:center;
+}
+
+.calendar-title{
+font-size:70px;
+font-family:'Great Vibes', cursive;
+margin-bottom:20px;
+}
+
+.calendar-date{
+font-size:36px;
+line-height:1.8;
+}
+
+.calendar-grid{
+margin-top:40px;
+display:grid;
+grid-template-columns:repeat(7,1fr);
+gap:10px;
+font-size:32px;
+}
+
+.heart-day{
+color:#0c5c3d;
+font-weight:bold;
+font-size:40px;
+}
+
+/* TIMER */
+
+.timer{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+margin-top:40px;
+}
+
+.timer-box{
+background:white;
+padding:35px;
+width:170px;
+border-radius:30px;
+box-shadow:0 0 20px rgba(0,0,0,0.08);
+text-align:center;
+}
+
+.timer-box span{
+font-size:55px;
+color:#0c5c3d;
+font-weight:bold;
+}
+
+.timer-box p{
+font-size:26px;
+margin-top:10px;
+}
+
+/* MAP */
+
+.map-box{
+background:white;
+padding:30px;
+border-radius:30px;
+box-shadow:0 0 20px rgba(0,0,0,0.08);
+text-align:center;
+}
+
+.map-box h3{
+font-size:60px;
+font-family:'Great Vibes', cursive;
+margin-bottom:20px;
+color:#0c5c3d;
+}
+
+.map-box p{
+font-size:32px;
+line-height:1.8;
+}
+
+iframe{
+width:100%;
+height:450px;
+border:none;
+border-radius:30px;
+margin-top:30px;
+}
+
+/* RSVP */
+
+.rsvp{
+background:#f1f1f1;
+}
+
+form{
+background:white;
+padding:40px;
+border-radius:30px;
+box-shadow:0 0 20px rgba(0,0,0,0.08);
+max-width:700px;
+margin:auto;
+}
+
+input, textarea, select{
+width:100%;
+padding:18px;
+margin-top:15px;
+border-radius:15px;
+border:1px solid #ddd;
+font-size:20px;
+font-family:'Cormorant Garamond', serif;
+}
+
+button{
+width:100%;
+padding:18px;
+margin-top:20px;
+border:none;
+border-radius:50px;
+background:#0c5c3d;
+color:white;
+font-size:22px;
+cursor:pointer;
+}
+
+/* MUSIC */
+
+.music-btn{
+position:fixed;
+right:20px;
+top:20px;
+z-index:1000;
+width:65px;
+height:65px;
+border-radius:50%;
+border:none;
+background:white;
+font-size:26px;
+box-shadow:0 0 15px rgba(0,0,0,0.2);
+cursor:pointer;
+}
+
+/* PETALS */
+
+.petals{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+pointer-events:none;
+z-index:999;
+}
+
+.petal{
+position:absolute;
+top:-50px;
+font-size:22px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-50px) rotate(0deg);
+}
+100%{
+transform:translateY(110vh) rotate(360deg);
+}
+}
+
+@keyframes fadeUp{
+0%{
+opacity:0;
+transform:translateY(50px);
+}
+100%{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+footer{
+background:#0c5c3d;
+color:white;
+text-align:center;
+padding:60px 20px;
+}
+
+footer h2{
+font-size:70px;
+font-family:'Great Vibes', cursive;
+font-weight:400;
+}
+
+footer p{
+font-size:28px;
+margin-top:10px;
+}
+
+@media(max-width:768px){
+
+.hero{
+background-size:contain;
+background-repeat:no-repeat;
+background-color:#f7f7f7;
+}
+
+section{
+padding:50px 15px;
+}
+
+.hero{
+padding:20px;
+height:auto;
+min-height:100vh;
+}
+
+.hero h1{
+font-size:58px;
+line-height:1.1;
+}
+
+.hero h3{
+font-size:24px;
+line-height:1.5;
+}
+
+.hero p{
+font-size:22px;
+line-height:1.6;
+}
+
+.names{
+font-size:55px;
+line-height:1.2;
+}
+
+.title h2{
+font-size:46px;
+}
+
+.title p{
+font-size:22px;
+}
+
+.invite-text{
+font-size:24px;
+line-height:1.7;
+}
+
+.calendar-box{
+padding:25px 15px;
+}
+
+.calendar-title{
+font-size:48px;
+}
+
+.calendar-date{
+font-size:24px;
+line-height:1.7;
+}
+
+.calendar-grid{
+font-size:18px;
+gap:5px;
+}
+
+.heart-day{
+font-size:24px;
+}
+
+.timer{
+gap:10px;
+}
+
+.timer-box{
+width:45%;
+padding:20px 10px;
+}
+
+.timer-box span{
+font-size:38px;
+}
+
+.timer-box p{
+font-size:20px;
+}
+
+.map-box{
+padding:20px 15px;
+}
+
+.map-box h3{
+font-size:42px;
+}
+
+.map-box p{
+font-size:24px;
+line-height:1.7;
+}
+
+iframe{
+height:300px;
+}
+
+form{
+padding:25px 20px;
+}
+
+input, textarea, select{
+font-size:18px;
+padding:15px;
+}
+
+button{
+font-size:20px;
+padding:16px;
+}
+
+footer h2{
+font-size:50px;
+}
+
+footer p{
+font-size:22px;
+}
+
+.flower-left,
+.flower-right{
+width:90px;
+}
+
+.music-btn{
+width:55px;
+height:55px;
+font-size:22px;
+right:15px;
+top:15px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="petals">
+<div class="petal" style="left:10%; animation-duration:10s;">🌸</div>
+<div class="petal" style="left:20%; animation-duration:8s;">🌸</div>
+<div class="petal" style="left:40%; animation-duration:11s;">🌸</div>
+<div class="petal" style="left:60%; animation-duration:7s;">🌸</div>
+<div class="petal" style="left:80%; animation-duration:12s;">🌸</div>
+</div>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mp3">
+</audio>
+
+
+<button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+<section class="hero">
+
+<div class="container hero-content">
+
+<h3>ҚҰРМЕТТІ АҒАЙЫН-ТУЫС, БАУЫРЛАР, НАҒАШЫ-ЖИЕН, БӨЛЕЛЕР, ҚҰДА-ЖЕКЖАТ, ДОС-ЖАРАНДАР, ӘРІПТЕСТЕР МЕН КӨРШІЛЕР!</h3>
+
+<p>
+Сіздерді ұлымыз
+</p>
+
+<h1>Бакдаулет</h1>
+
+<p>пен келініміз</p>
+
+<h1>Еркем</h1>
+
+<p>
+үйлену тойына арналған
+салтанатты ақ дастарханымыздың
+қадірлі қонағы болуға шақырамыз!
+</p>
+
+<a href="#rsvp" class="btn">
+Тойға жауап беру
+</a>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<div class="title">
+<h2>Той иелері</h2>
+</div>
+
+<div class="invite-text">
+Тәңірберген & Айнагүл
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<div class="calendar-box">
+
+<div class="calendar-title">
+Той салтанаты
+</div>
+
+<div class="calendar-date">
+22 МАМЫР 2026 ЖЫЛ <br>
+ТОЙ 19:00 <br>
+</div>
+
+<div class="calendar-grid">
+<div>ДС</div>
+<div>СС</div>
+<div>СР</div>
+<div>БС</div>
+<div>ЖМ</div>
+<div>СБ</div>
+<div>ЖБ</div>
+
+<div></div>
+<div></div>
+<div></div>
+<div></div>
+<div>1</div>
+<div>2</div>
+<div>3</div>
+
+<div>4</div>
+<div>5</div>
+<div>6</div>
+<div>7</div>
+<div>8</div>
+<div>9</div>
+<div>10</div>
+
+<div>11</div>
+<div>12</div>
+<div>13</div>
+<div>14</div>
+<div>15</div>
+<div>16</div>
+<div>17</div>
+
+<div>18</div>
+<div>19</div>
+<div>20</div>
+<div>21</div>
+<div class="heart-day">❤22</div>
+<div>23</div>
+<div>24</div>
+
+<div>25</div>
+<div>26</div>
+<div>27</div>
+<div>28</div>
+<div>29</div>
+<div>30</div>
+<div>31</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<div class="title">
+<h2>Тойга дейін</h2>
+<p>Қуанышты күнге санаулы уақыт қалды</p>
+</div>
+
+<div class="timer">
+
+<div class="timer-box">
+<span id="days">00</span>
+<p>Күн</p>
+</div>
+
+<div class="timer-box">
+<span id="hours">00</span>
+<p>Сағат</p>
+</div>
+
+<div class="timer-box">
+<span id="minutes">00</span>
+<p>Минут</p>
+</div>
+
+<div class="timer-box">
+<span id="seconds">00</span>
+<p>Секунд</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<div class="title">
+<h2>Той мекені</h2>
+</div>
+
+<div class="map-box">
+
+<h3>Ернур мейрамханасы</h3>
+
+<p>
+Жаңақорған ауданы <br>
+Қызылорда облысы
+</p>
+
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2873.331506455873!2d67.29549294052245!3d43.93181247121062!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4203d5005d3cf431%3A0xb2989018ff989d39!2z0JzSsdGB0LDRhdCw0L3QvtCy0LAgM9CS!5e0!3m2!1sru!2skz!4v1778876680033!5m2!1sru!2skz" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+<a href="https://2gis.kz" class="btn" target="_blank">
+Маршрут ашу
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="rsvp" id="rsvp">
+
+<div class="container">
+
+<div class="title">
+<h2>Катысу растауы</h2>
+<p>Тойға келетініңізді белгілеңіз</p>
+</div>
+
+<!--
+<form onsubmit="sendForm(event)">
+
+<input type="text" placeholder="Аты-жөніңіз" required>
+
+<select required>
+<option value="">Тойға келесіз бе?</option>
+<option>Иә, міндетті түрде келемін</option>
+<option>Өкінішке орай келе алмаймын</option>
+</select>
+
+<textarea rows="5" placeholder="Тілек"></textarea>
+
+<button type="submit">
+Жіберу
+</button>
+
+</form>
+
+-->
+
+<form onsubmit="sendForm(event)">
+
+<input id="name" type="text" placeholder="Аты-жөніңіз" required>
+
+<select id="attendance" required>
+<option value="">Тойға келесіз бе?</option>
+<option>Иә, міндетті түрде келемін</option>
+<option>Өкінішке орай келе алмаймын</option>
+</select>
+
+<textarea id="message" rows="5" placeholder="Тілек"></textarea>
+
+<button type="submit">
+Жіберу
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<footer>
+
+<h2>
+Кутеміз 
+</h2>
+
+<p>
+Бакдаулет & Еркем
+</p>
+
+</footer>
+
+
+<!--
+<script>
+
+function toggleMusic(){
+
+const music = document.getElementById("music");
+
+music.play();
+
+}
+
+const weddingDate = new Date("May 22, 2026 19:00:00").getTime();
+
+setInterval(function(){
+
+const now = new Date().getTime();
+const distance = weddingDate - now;
+
+const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+document.getElementById("days").innerHTML = days;
+document.getElementById("hours").innerHTML = hours;
+document.getElementById("minutes").innerHTML = minutes;
+document.getElementById("seconds").innerHTML = seconds;
+
+},1000);
+
+function sendForm(event){
+
+event.preventDefault();
+
+alert("Рахмет. Жауабыныз кабылданды");
+
+}
+
+</script>
+
+-->
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+
+emailjs.init("fE65Xz8bQBB_7_6Og");
+
+function toggleMusic(){
+
+const music = document.getElementById("music");
+
+music.play();
+
+}
+
+const weddingDate = new Date("May 22, 2026 19:00:00").getTime();
+
+setInterval(function(){
+
+const now = new Date().getTime();
+const distance = weddingDate - now;
+
+const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+document.getElementById("days").innerHTML = days;
+document.getElementById("hours").innerHTML = hours;
+document.getElementById("minutes").innerHTML = minutes;
+document.getElementById("seconds").innerHTML = seconds;
+
+},1000);
+
+function sendForm(event){
+
+event.preventDefault();
+
+emailjs.send("service_fn9y4ra","template_214jpy4",{
+name: document.getElementById("name").value,
+attendance: document.getElementById("attendance").value,
+message: document.getElementById("message").value
+})
+.then(function() {
+
+alert("Рахмет. Жауабыныз кабылданды");
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
